@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PresentFlow</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="editor-body">
+    <div class="app-container">
+        <!-- Top Nav -->
+        <nav class="top-nav">
+            <div class="nav-left">
+                <div class="window-controls">
+                    <span class="control close"></span>
+                    <span class="control minimize"></span>
+                    <span class="control maximize"></span>
+                </div>
+                <div class="logo">
+                    <i class="fa-solid fa-play" style="color: #6366f1;"></i> PresentFlow
+                </div>
+                <div class="breadcrumbs">
+                    Workspace <i class="fa-solid fa-chevron-right"></i> Research Deck 2026 <i
+                        class="fa-solid fa-chevron-right"></i> <span>Flow Editor</span>
+                </div>
+            </div>
+            <div class="nav-middle">
+                <button class="nav-tab active"><i class="fa-solid fa-layer-group"></i> Slides</button>
+                <button class="nav-tab"><i class="fa-solid fa-chart-bar"></i> Datasets</button>
+                <button class="nav-tab"><i class="fa-solid fa-bolt"></i> Apps</button>
+                <button class="nav-tab"><i class="fa-solid fa-palette"></i> Design</button>
+                <button class="nav-tab"><i class="fa-solid fa-gear"></i> Settings</button>
+            </div>
+            <div class="nav-right">
+                <div class="recording-status">
+                    <div class="red-dot"></div> 00:09
+                </div>
+                <button class="icon-btn round"><i class="fa-solid fa-microphone"></i></button>
+                <button class="action-btn"><i class="fa-solid fa-download"></i> Save</button>
+                <button class="action-btn"><i class="fa-solid fa-share-nodes"></i> Share</button>
+                <button class="primary-btn"><i class="fa-solid fa-play"></i> Present</button>
+                <div class="avatar">AJ</div>
+            </div>
+        </nav>
+
+        <div class="main-content">
+            <!-- Left Toolbar -->
+            <aside class="left-toolbar">
+                <button class="tool-btn active"><i class="fa-solid fa-magnifying-glass"></i></button>
+                <button class="tool-btn text-blue"><i class="fa-solid fa-puzzle-piece"></i></button>
+                <button class="tool-btn text-yellow"><i class="fa-solid fa-folder"></i></button>
+                <button class="tool-btn text-orange"><i class="fa-solid fa-palette"></i></button>
+                <button class="tool-btn text-red"><i class="fa-solid fa-pencil"></i></button>
+                <button class="tool-btn text-yellow"><i class="fa-solid fa-ruler-combined"></i></button>
+                <button class="tool-btn text-gray"><i class="fa-solid fa-comment-dots"></i></button>
+                <div class="spacer"></div>
+                <button class="tool-btn"><i class="fa-solid fa-power-off"></i></button>
+            </aside>
+
+            <!-- Flow Canvas Area -->
+            <section class="flow-canvas">
+                <div class="canvas-header">
+                    <button class="btn btn-blue"><i class="fa-solid fa-plus"></i> Flow</button>
+                    <button class="btn btn-ghost"><i class="fa-solid fa-border-all"></i> Grid</button>
+                    <button class="btn btn-ghost"><i class="fa-solid fa-wand-magic-sparkles"></i> Auto</button>
+                    <button class="btn btn-ghost"><i class="fa-solid fa-magnifying-glass-plus"></i> 100%</button>
+                </div>
+
+                <!-- Grid Background -->
+                <div class="grid-background"></div>
+
+                <!-- Graph Nodes -->
+                <div class="graph-nodes">
+                    <!-- Lines SVG -->
+                    <svg class="graph-lines" width="100%" height="100%">
+                        <path d="M 170 150 C 220 150, 220 150, 260 150" stroke="#334155" stroke-width="2" fill="none"
+                            stroke-dasharray="4" />
+                        <path d="M 280 180 C 280 230, 280 230, 280 260" stroke="#334155" stroke-width="2" fill="none" />
+                        <path d="M 280 290 C 280 340, 280 340, 280 370" stroke="#334155" stroke-width="2" fill="none" />
+                        <path d="M 280 400 C 280 450, 280 450, 280 480" stroke="#334155" stroke-width="2" fill="none" />
+                        <path d="M 280 510 C 280 560, 280 560, 280 590" stroke="#334155" stroke-width="2" fill="none" />
+
+                        <!-- Curved active dotted line -->
+                        <path d="M 350 150 C 420 150, 440 280, 350 280" stroke="#10b981" stroke-width="1.5" fill="none"
+                            stroke-dasharray="4" opacity="0.3" />
+                    </svg>
+
+                    <!-- Nodes -->
+                    <div class="node node-blue" style="top: 130px; left: 80px; width: 100px;">
+                        <i class="fa-regular fa-lightbulb"></i> Intro
+                    </div>
+                    <div class="node node-green active" style="top: 130px; left: 210px; width: 140px;">
+                        <i class="fa-solid fa-file-lines"></i> Abstract
+                        <div class="port-right"></div>
+                        <div class="port-bottom"></div>
+                    </div>
+                    <div class="node node-yellow" style="top: 260px; left: 210px; width: 140px;">
+                        <i class="fa-solid fa-chart-simple"></i> Dataset
+                    </div>
+                    <div class="node node-blue-dark" style="top: 370px; left: 210px; width: 140px;">
+                        <i class="fa-solid fa-desktop"></i> Demo
+                    </div>
+                    <div class="node node-purple" style="top: 480px; left: 210px; width: 140px;">
+                        <i class="fa-solid fa-square-check"></i> Results
+                    </div>
+                    <div class="node node-red" style="top: 590px; left: 210px; width: 140px;">
+                        <i class="fa-solid fa-chart-line"></i> Results
+                    </div>
+
+                    <!-- New Node Button -->
+                    <div class="node-add" style="top: 700px; left: 100px;">
+                        <i class="fa-solid fa-plus"></i> New Node
+                    </div>
+                </div>
+
+                <!-- Zoom Controls -->
+                <div class="zoom-controls">
+                    <button><i class="fa-solid fa-plus"></i></button>
+                    <button><i class="fa-solid fa-minus"></i></button>
+                </div>
+
+                <!-- Drag & Drop Assets Panel -->
+                <div class="assets-panel">
+                    <div class="assets-header">
+                        <span>DRAG & DROP ASSETS</span>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="upload-btn" onclick="document.getElementById('pdf-upload').click()"><i
+                                    class="fa-solid fa-upload"></i></button>
+                            <input type="file" id="pdf-upload" accept=".pdf,.ppt,.pptx,.doc,.docx" style="display: none;">
+                            <button class="delete-btn"><i class="fa-solid fa-trash-can"></i></button>
+                        </div>
+                    </div>
+                    <div class="assets-tabs">
+                        <button class="tab active">Slides</button>
+                        <button class="tab">Datasets</button>
+                        <button class="tab">Apps</button>
+                    </div>
+                    <div class="assets-list" id="assets-list-container">
+                        <div class="asset-item" id="default-asset">
+                            <div class="asset-card card-red">
+                                <i class="fa-solid fa-book-open"></i>
+                            </div>
+                            <span class="asset-name">Abstract.pdf</span>
+                        </div>
+                    </div>
+                    <div class="assets-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search assets...">
+                    </div>
+                </div>
+                
+                <!-- Added floating Presentation Stage in center of grid area -->
+                <div class="center-stage-container">
+                    <div class="sidebar-header" style="margin-bottom: 15px;">
+                        <div class="sh-left">
+                            <span class="title">PRESENTATION STAGE</span>
+                            <span class="badge-live">
+                                <div class="dot"></div> LIVE
+                            </span>
+                        </div>
+                        <div class="sh-right">
+                            <button class="header-btn" id="toggle-voice-btn" title="Toggle Voice Recognition"><i class="fa-solid fa-microphone"></i></button>
+                            <button class="header-btn"><i class="fa-solid fa-ellipsis"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Presentation Card -->
+                    <div class="stage-card center-stage">
+                        <div id="default-stage-content">
+                            <div class="sc-header">
+                                <span class="tag-research"><i class="fa-solid fa-diamond"></i> Research</span>
+                                <span class="slide-num">Slide 02 / 06</span>
+                            </div>
+                            <h2 class="sc-title">Abstract</h2>
+                            <p class="sc-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam tincidunt
+                                lacus sed gravida tincidunt. Vivamus tristique eros nec imperdiet aliquet.</p>
+
+                            <div class="sc-charts">
+                                <div class="chart-box">
+                                    <div class="cb-title">DISTRIBUTION</div>
+                                    <div class="dist-chart">
+                                        <div class="donut-chart"></div>
+                                        <div class="dist-legend">
+                                            <div class="legend-item"><span class="dot blue"></span> Findings</div>
+                                            <div class="legend-item"><span class="dot purple"></span> Growth</div>
+                                            <div class="legend-item"><span class="dot yellow"></span> Analysis</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="chart-box">
+                                    <div class="cb-title">PERFORMANCE</div>
+                                    <div class="bar-chart">
+                                        <div class="bar" style="height: 40%"></div>
+                                        <div class="bar" style="height: 60%"></div>
+                                        <div class="bar" style="height: 30%"></div>
+                                        <div class="bar" style="height: 80%"></div>
+                                        <div class="bar" style="height: 50%"></div>
+                                        <div class="bar" style="height: 50%"></div>
+                                        <div class="bar" style="height: 40%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="sc-footer">
+                                <div class="dots-nav">
+                                    <div class="dot active"></div>
+                                    <div class="dot"></div>
+                                    <div class="dot"></div>
+                                    <div class="dot"></div>
+                                </div>
+                                <div class="nav-arrows">
+                                    <button><i class="fa-solid fa-chevron-left"></i></button>
+                                    <button><i class="fa-solid fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PDF Viewer or Rendered Document Stage Container (Hidden by default) -->
+                        <div id="pdf-stage-content" style="display: none; width: 100%; height: 350px;">
+                            <iframe id="pdf-frame"
+                                style="width: 100%; height: 100%; border: none; border-radius: 8px;"></iframe>
+                        </div>
+
+                        <!-- Loading State (Hidden by default) -->
+                        <div id="loading-stage-content" style="display: none; flex-direction: column; width: 100%; height: 350px; align-items: center; justify-content: center; background: rgba(30, 41, 59, 0.5); border-radius: 8px;">
+                            <div class="loader-spinner" style="width: 40px; height: 40px; border: 4px solid rgba(59, 130, 246, 0.3); border-top-color: var(--accent-blue); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 1rem;"></div>
+                            <style>@keyframes spin { to { transform: rotate(360deg); } }</style>
+                            <h3 style="color: white; font-size: 1.1rem; margin-bottom: 0.5rem; text-align: center;">Processing Document</h3>
+                            <p style="color: #94a3b8; font-size: 0.85rem; text-align: center;">Uploading file and establishing secure public link...</p>
+                        </div>
+
+                        <!-- Office Document Stage Container (Hidden by default) -->
+                        <div id="office-stage-content" style="display: none; flex-direction: column; width: 100%; height: 350px; align-items: center; justify-content: center; background: rgba(30, 41, 59, 0.5); border-radius: 8px;">
+                            <i id="office-stage-icon" class="fa-solid fa-file-word" style="font-size: 3.5rem; margin-bottom: 1rem; color: var(--accent-red, #f87171);"></i>
+                            <h3 id="office-stage-title" style="color: white; margin-bottom: 0.5rem; font-size: 1.25rem; text-align: center; max-width: 90%;">Document</h3>
+                            <div id="office-slide-indicator" style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 1rem; text-align: center;">Slide 1 / 5</div>
+                            <div id="office-slide-content" style="color: white; font-size: 1.1rem; text-align: center; max-width: 80%;">Slide 1: Introduction</div>
+                            
+                            <div class="sc-footer" style="margin-top: auto; width: 100%; justify-content: center; padding-bottom: 1.5rem; display: flex; gap: 1rem;">
+                                <button id="office-prev-btn" style="background: none; border: 1px solid #334155; color: white; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;"><i class="fa-solid fa-chevron-left"></i></button>
+                                <button id="office-next-btn" style="background: none; border: 1px solid #334155; color: white; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;"><i class="fa-solid fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Sidebar -->
+            <aside class="right-sidebar">
+                <div class="sidebar-header">
+                    <div class="sh-left">
+                        <span class="title">VOICE LOGS</span>
+                    </div>
+                </div>
+
+                <!-- Voice Commands Log -->
+                <div class="voice-log" id="voice-log-container">
+                    <div class="voice-item past">
+                        <div class="vi-icon"><i class="fa-solid fa-microphone"></i></div>
+                        <div class="vi-content">
+                            <div class="vi-time">SYSTEM</div>
+                            <div class="vi-command">Voice Control Ready</div>
+                            <div class="vi-result success">Click microphone icon above to start.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Voice Input Area -->
+                <div class="voice-input-area">
+                    <div class="audio-waves">
+                        <div class="wave" style="height: 40%"></div>
+                        <div class="wave" style="height: 60%"></div>
+                        <div class="wave" style="height: 80%"></div>
+                        <div class="wave" style="height: 50%"></div>
+                        <div class="wave" style="height: 30%"></div>
+                    </div>
+                    <input type="text" placeholder="Listening for commands...">
+                    <button class="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </aside>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

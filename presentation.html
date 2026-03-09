@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PresentFlow - Presentation</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="deck-body">
+    <button class="back-btn" onclick="window.location.href='index.html'">← Back</button>
+    <main class="slide-viewer" id="slideViewer">
+        <div class="slide active" id="slide1">
+            <h2>Welcome to PresentFlow</h2>
+            <p>Say <strong>"Next slide"</strong> to continue.</p>
+            <p class="hint">Other commands: "Previous slide", "Show dataset", "Open demo"</p>
+        </div>
+        <div class="slide" id="slide2">
+            <h2>Slide 2: Features</h2>
+            <ul>
+                <li>Voice Control</li>
+                <li>Seamless Transitions</li>
+                <li>Modern Design</li>
+            </ul>
+        </div>
+        <div class="slide" id="slide3">
+            <h2>Slide 3: Conclusion</h2>
+            <p>Thank you for using PresentFlow!</p>
+        </div>
+    </main>
+
+    <div class="voice-status-container">
+        <div class="voice-indicator">
+            <div class="pulse-ring"></div>
+            <div class="mic-icon">🎤</div>
+        </div>
+        <div class="status-text" id="voiceStatus">Listening for commands...</div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
