@@ -130,7 +130,8 @@
                         <div style="display: flex; gap: 8px;">
                             <button class="upload-btn" onclick="document.getElementById('pdf-upload').click()"><i
                                     class="fa-solid fa-upload"></i></button>
-                            <input type="file" id="pdf-upload" accept=".pdf,.ppt,.pptx,.doc,.docx" style="display: none;">
+                            <input type="file" id="pdf-upload" accept=".pdf,.ppt,.pptx,.doc,.docx,image/*,video/*"
+                                style="display: none;">
                             <button class="delete-btn"><i class="fa-solid fa-trash-can"></i></button>
                         </div>
                     </div>
@@ -152,7 +153,7 @@
                         <input type="text" placeholder="Search assets...">
                     </div>
                 </div>
-                
+
                 <!-- Added floating Presentation Stage in center of grid area -->
                 <div class="center-stage-container">
                     <div class="sidebar-header" style="margin-bottom: 15px;">
@@ -163,7 +164,8 @@
                             </span>
                         </div>
                         <div class="sh-right">
-                            <button class="header-btn" id="toggle-voice-btn" title="Toggle Voice Recognition"><i class="fa-solid fa-microphone"></i></button>
+                            <button class="header-btn" id="toggle-voice-btn" title="Toggle Voice Recognition"><i
+                                    class="fa-solid fa-microphone"></i></button>
                             <button class="header-btn"><i class="fa-solid fa-ellipsis"></i></button>
                         </div>
                     </div>
@@ -223,26 +225,55 @@
                         <div id="pdf-stage-content" style="display: none; width: 100%; height: 350px;">
                             <iframe id="pdf-frame"
                                 style="width: 100%; height: 100%; border: none; border-radius: 8px;"></iframe>
+                            <img id="image-frame"
+                                style="display: none; width: 100%; height: 100%; object-fit: contain; border-radius: 8px;">
+                            <video id="video-frame"
+                                style="display: none; width: 100%; height: 100%; object-fit: contain; border-radius: 8px;"
+                                controls></video>
                         </div>
 
                         <!-- Loading State (Hidden by default) -->
-                        <div id="loading-stage-content" style="display: none; flex-direction: column; width: 100%; height: 350px; align-items: center; justify-content: center; background: rgba(30, 41, 59, 0.5); border-radius: 8px;">
-                            <div class="loader-spinner" style="width: 40px; height: 40px; border: 4px solid rgba(59, 130, 246, 0.3); border-top-color: var(--accent-blue); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 1rem;"></div>
-                            <style>@keyframes spin { to { transform: rotate(360deg); } }</style>
-                            <h3 style="color: white; font-size: 1.1rem; margin-bottom: 0.5rem; text-align: center;">Processing Document</h3>
-                            <p style="color: #94a3b8; font-size: 0.85rem; text-align: center;">Uploading file and establishing secure public link...</p>
+                        <div id="loading-stage-content"
+                            style="display: none; flex-direction: column; width: 100%; height: 350px; align-items: center; justify-content: center; background: rgba(30, 41, 59, 0.5); border-radius: 8px;">
+                            <div class="loader-spinner"
+                                style="width: 40px; height: 40px; border: 4px solid rgba(59, 130, 246, 0.3); border-top-color: var(--accent-blue); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 1rem;">
+                            </div>
+                            <style>
+                                @keyframes spin {
+                                    to {
+                                        transform: rotate(360deg);
+                                    }
+                                }
+                            </style>
+                            <h3 style="color: white; font-size: 1.1rem; margin-bottom: 0.5rem; text-align: center;">
+                                Processing Document</h3>
+                            <p style="color: #94a3b8; font-size: 0.85rem; text-align: center;">Uploading file and
+                                establishing secure public link...</p>
                         </div>
 
                         <!-- Office Document Stage Container (Hidden by default) -->
-                        <div id="office-stage-content" style="display: none; flex-direction: column; width: 100%; height: 350px; align-items: center; justify-content: center; background: rgba(30, 41, 59, 0.5); border-radius: 8px;">
-                            <i id="office-stage-icon" class="fa-solid fa-file-word" style="font-size: 3.5rem; margin-bottom: 1rem; color: var(--accent-red, #f87171);"></i>
-                            <h3 id="office-stage-title" style="color: white; margin-bottom: 0.5rem; font-size: 1.25rem; text-align: center; max-width: 90%;">Document</h3>
-                            <div id="office-slide-indicator" style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 1rem; text-align: center;">Slide 1 / 5</div>
-                            <div id="office-slide-content" style="color: white; font-size: 1.1rem; text-align: center; max-width: 80%;">Slide 1: Introduction</div>
-                            
-                            <div class="sc-footer" style="margin-top: auto; width: 100%; justify-content: center; padding-bottom: 1.5rem; display: flex; gap: 1rem;">
-                                <button id="office-prev-btn" style="background: none; border: 1px solid #334155; color: white; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;"><i class="fa-solid fa-chevron-left"></i></button>
-                                <button id="office-next-btn" style="background: none; border: 1px solid #334155; color: white; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;"><i class="fa-solid fa-chevron-right"></i></button>
+                        <div id="office-stage-content"
+                            style="display: none; flex-direction: column; width: 100%; height: 350px; align-items: center; justify-content: center; background: rgba(30, 41, 59, 0.5); border-radius: 8px;">
+                            <i id="office-stage-icon" class="fa-solid fa-file-word"
+                                style="font-size: 3.5rem; margin-bottom: 1rem; color: var(--accent-red, #f87171);"></i>
+                            <h3 id="office-stage-title"
+                                style="color: white; margin-bottom: 0.5rem; font-size: 1.25rem; text-align: center; max-width: 90%;">
+                                Document</h3>
+                            <div id="office-slide-indicator"
+                                style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 1rem; text-align: center;">
+                                Slide 1 / 5</div>
+                            <div id="office-slide-content"
+                                style="color: white; font-size: 1.1rem; text-align: center; max-width: 80%;">Slide 1:
+                                Introduction</div>
+
+                            <div class="sc-footer"
+                                style="margin-top: auto; width: 100%; justify-content: center; padding-bottom: 1.5rem; display: flex; gap: 1rem;">
+                                <button id="office-prev-btn"
+                                    style="background: none; border: 1px solid #334155; color: white; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;"><i
+                                        class="fa-solid fa-chevron-left"></i></button>
+                                <button id="office-next-btn"
+                                    style="background: none; border: 1px solid #334155; color: white; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;"><i
+                                        class="fa-solid fa-chevron-right"></i></button>
                             </div>
                         </div>
                     </div>

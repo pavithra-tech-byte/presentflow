@@ -223,8 +223,23 @@ body.editor-body {
 .flow-canvas {
     flex: 1;
     position: relative;
-    background-color: var(--bg-dark);
+    background-color: #0f172a;
+    transition: background-color 0.3s ease, filter 0.3s ease;
     overflow: hidden;
+}
+
+.flow-canvas.canvas-light-mode {
+    background-color: #f1f5f9;
+}
+
+.flow-canvas.canvas-light-mode .grid-background {
+    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+}
+
+.flow-canvas.canvas-light-mode .node {
+    background: white;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    color: #1e293b;
 }
 .grid-background {
     position: absolute;
